@@ -1,7 +1,0 @@
-# Netlify detects Next.js automatically (OpenNext adapter). This pins the build.
-[build]
-  command = "npx prisma migrate deploy && npm run build"
-  publish = ".next"
-
-[build.environment]
-  NODE_VERSION = "22"
