@@ -4,7 +4,9 @@ generator client {
 
 datasource db {
   provider = "postgresql"
-  url      = env("DATABASE_URL")
+  url       = env("DATABASE_URL")
+  // Neon (via Vercel) provides both; migrations need the direct (unpooled) connection.
+  directUrl = env("DATABASE_URL_UNPOOLED")
 }
 
 /// A trade category (Electrical, Plumbing, ...). Add new trades as rows, no code change needed.
