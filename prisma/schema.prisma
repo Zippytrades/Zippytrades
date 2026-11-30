@@ -1,0 +1,142 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+/// A trade category (Electrical, Plumbing, ...). Add new trades as rows, no code change needed.
+model Trade {
+  id          String    @id @default(cuid())
+  slug        String    @unique
+  name        String
+  tagline     String
+  description String
+  icon        String    @default("bolt") // bolt | droplet | wrench | hammer | snowflake
+  active      Boolean   @default(true) // false = shown as "coming soon"
+  sortOrder   Int       @default(0)
+  services    Service[]
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+/// A bookable job type within a trade.
+model Service {
+  id              String    @id @default(cuid())
+  tradeId         String
+  trade           Trade     @relation(fields: [tradeId], references: [id])
+  slug            String
+  name            String
+  description     String
+  calloutFeeCents Int // charged when the job is confirmed (held at booking)
+  priceNote       String    @default("") // e.g. "Labour from $120/hr after the first 30 mins"
+  active          Boolean   @default(true)
+  sortOrder       Int       @default(0)
+  bookings        Booking[]
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  @@unique([tradeId, slug])
+}
+
+/// Subcontracted tradies who can be assigned to jobs.
+model Tradie {
+  id         String    @id @default(cuid())
+  name       String
+  phone      String
+  email      String?
+  tradeSlugs String[]
+  active     Boolean   @default(true)
+  bookings   Booking[]
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+}
+
+enum BookingStatus {
+  PENDING_PAYMENT // form submitted, waiting for Stripe checkout
+  REQUESTED // paid hold in place, waiting for us to confirm
+  CONFIRMED
+  ON_THE_WAY
+  COMPLETED
+  DECLINED
+  CANCELLED
+}
+
+enum PaymentStatus {
+  UNPAID
+  AUTHORISED // card hold placed, not yet charged
+  CAPTURED // charged
+  RELEASED // hold cancelled, customer not charged
+  REFUNDED
+  NOT_REQUIRED // payments switched off (dev / testing)
+}
+
+enum TimeWindow {
+  ASAP
+  MORNING
+  AFTERNOON
+  EVENING
+}
+
+model Booking {
+  id                      String        @id @default(cuid())
+  ref                     String        @unique // human friendly, e.g. ZT-7K3P9
+  accessToken             String        @unique // lets the customer view their booking without logging in
+  status                  BookingStatus @default(PENDING_PAYMENT)
+  paymentStatus           PaymentStatus @default(UNPAID)
+
+  serviceId               String
+  service                 Service       @relation(fields: [serviceId], references: [id])
+
+  customerName            String
+  email                   String
+  phone                   String // stored in E.164, e.g. +61412345678
+  address                 String
+  suburb                  String
+  postcode                String
+  details                 String
+  accessNotes             String        @default("")
+  preferredDate           DateTime      @db.Date
+  preferredWindow         TimeWindow
+  sameDayEligible         Boolean       @default(false)
+
+  amountCents             Int
+  stripeCheckoutSessionId String?       @unique
+  stripePaymentIntentId   String?
+
+  tradieId                String?
+  tradie                  Tradie?       @relation(fields: [tradieId], references: [id])
+  arrivalWindow           String? // e.g. "12pm - 2pm"
+  etaMinutes              Int?
+  declineReason           String?
+  adminNotes              String        @default("")
+
+  confirmedAt             DateTime?
+  onTheWayAt              DateTime?
+  completedAt             DateTime?
+  createdAt               DateTime      @default(now())
+  updatedAt               DateTime      @updatedAt
+
+  notifications           NotificationLog[]
+
+  @@index([status, createdAt])
+}
+
+enum Channel {
+  EMAIL
+  SMS
+}
+
+model NotificationLog {
+  id        String   @id @default(cuid())
+  bookingId String?
+  booking   Booking? @relation(fields: [bookingId], references: [id])
+  channel   Channel
+  template  String
+  to        String
+  status    String // SENT | SKIPPED | FAILED
+  error     String?
+  createdAt DateTime @default(now())
+}

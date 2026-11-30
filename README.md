@@ -1,36 +1,71 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Zippy Trades
 
-## Getting Started
+Same-day trades booking website: public site, job-request booking, Stripe payments, email and SMS notifications, and an admin dashboard.
 
-First, run the development server:
+## Stack
+
+| Piece | Choice | Why |
+|---|---|---|
+| App | Next.js 15 (App Router, TypeScript, Tailwind v4) | One codebase for site, booking flow, dashboard and API |
+| Hosting | Vercel | Push-to-deploy, free tier is enough to launch |
+| Database | Postgres via Prisma (Neon recommended) | Free tier, works natively with Vercel |
+| Payments | Stripe Checkout | Card hold at booking, charged on confirmation |
+| Email | Resend | Simple API, good deliverability, free tier 3,000/month |
+| SMS | Twilio | Reliable AU delivery, alphanumeric sender IDs |
+
+## How a booking flows
+
+1. Customer picks a service, describes the job, chooses a day and time window, enters address and contact details.
+2. They go to Stripe Checkout. The call-out fee is **authorised (held), not charged**.
+3. Customer gets an email + SMS "request received". You get an email + SMS "new job".
+4. In `/admin`, you open the job, assign a tradie, set an arrival window, press **Confirm**. This **charges** the hold, emails + texts the customer, and texts the tradie the job details.
+5. When the tradie leaves, press **Send "on the way"** with an ETA. Customer gets an SMS (and email) with a live status link.
+6. Press **Mark job complete**: thank-you email + SMS (with review link if set).
+7. If you can't take a job, press **Decline**: the hold is released (or refunded if already charged) and the customer is told.
+
+Same-day guarantee: requests for *today* made before `SAME_DAY_CUTOFF_HOUR` (Brisbane time, default 2pm) are flagged **SAME DAY** and sorted to the top of the dashboard.
+
+Card holds last about 7 days in Stripe, so confirm or decline jobs within that time (same-day jobs are well within it).
+
+## Local development
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+cp .env.example .env      # fill in DATABASE_URL, ADMIN_PASSWORD, AUTH_SECRET at minimum
+npm install
+npx prisma migrate deploy
+npm run db:seed
+npm run dev               # http://localhost:3000, dashboard at /admin
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Without Stripe/Resend/Twilio keys the app still works: payments are skipped and messages are logged to the console and shown as SKIPPED in the dashboard.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+To test Stripe locally: `stripe listen --forward-to localhost:3000/api/stripe/webhook` and use card `4242 4242 4242 4242`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Adding trades and services (e.g. plumbing)
 
-## Learn More
+Trades and services are database rows, not code.
 
-To learn more about Next.js, take a look at the following resources:
+- Plumbing, air conditioning and handyman are already seeded as "coming soon".
+- Add services to a trade with `npm run db:studio` (Service table: trade, name, slug, description, call-out fee in cents), or add them to `prisma/seed.ts` and re-run `npm run db:seed`.
+- Then press **Go live** on that trade in `/admin/services`.
+- Call-out fees and on/off toggles for each service are editable in `/admin/services`.
+- Add subcontractors (and which trades they do) in `/admin/tradies`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Swapping in the final brand
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- Colours: CSS variables at the top of `src/app/globals.css`, plus the three constants at the top of `src/lib/emailLayout.ts`.
+- Logo: `src/components/Logo.tsx` (replace with `<Image src="/logo.svg" .../>` and put the file in `public/`). Also replace `src/app/favicon.ico`.
+- Name, phone, email, ABN, licence: `src/lib/brand.ts` / env vars.
+- Font: `src/app/layout.tsx` (currently Plus Jakarta Sans).
 
-## Deploy on Vercel
+## Where things live
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
+src/app/(site)/         public site: home, /book, /book/success, /booking/[ref], /terms, /privacy
+src/app/admin/          dashboard (password protected by src/middleware.ts)
+src/app/api/stripe/webhook/route.ts   Stripe webhook
+src/lib/bookings.ts     booking state changes (confirm/decline/on the way/complete) + Stripe capture/release
+src/lib/notifications.ts  every customer/admin/tradie email and SMS, with wording
+src/lib/emailLayout.ts  branded HTML email template
+prisma/schema.prisma    data model
+```
