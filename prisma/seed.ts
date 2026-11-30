@@ -57,12 +57,13 @@ const trades = [
 
 async function main() {
   for (const { services, ...t } of trades) {
-    const trade = await prisma.trade.upsert({ where: { slug: t.slug }, update: t, create: t });
+    // Only creates missing rows, so edits made in /admin are never overwritten on deploy.
+    const trade = await prisma.trade.upsert({ where: { slug: t.slug }, update: {}, create: t });
     let i = 0;
     for (const s of services) {
       await prisma.service.upsert({
         where: { tradeId_slug: { tradeId: trade.id, slug: s.slug } },
-        update: { ...s, sortOrder: i },
+        update: {},
         create: { ...s, sortOrder: i, tradeId: trade.id },
       });
       i++;
