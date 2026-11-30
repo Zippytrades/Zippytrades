@@ -4,7 +4,7 @@ import { Logo } from "./Logo";
 
 export function Footer() {
   return (
-    <footer className="bg-ink text-white/80">
+    <footer className="bg-forest text-white/80">
       <div className="container-x grid gap-10 py-14 md:grid-cols-4">
         <div className="md:col-span-2">
           <Logo variant="dark" className="text-[18px]" />
@@ -13,18 +13,18 @@ export function Footer() {
           </p>
         </div>
         <div>
-          <p className="mb-3 text-sm font-bold text-sky">Get in touch</p>
+          <p className="mb-3 text-sm font-bold text-white">Get in touch</p>
           <ul className="space-y-2 text-sm">
-            <li><a href={`tel:${brand.phone.replace(/\s/g, "")}`} className="hover:text-sky">{brand.phone}</a></li>
-            <li><a href={`mailto:${brand.email}`} className="hover:text-sky">{brand.email}</a></li>
+            <li><a href={`tel:${brand.phone.replace(/\s/g, "")}`} className="hover:text-white">{brand.phone}</a></li>
+            <li><a href={`mailto:${brand.email}`} className="hover:text-white">{brand.email}</a></li>
           </ul>
         </div>
         <div>
-          <p className="mb-3 text-sm font-bold text-sky">Company</p>
+          <p className="mb-3 text-sm font-bold text-white">Company</p>
           <ul className="space-y-2 text-sm">
-            <li><Link href="/book" className="hover:text-sky">Book a job</Link></li>
-            <li><Link href="/terms" className="hover:text-sky">Terms & guarantee</Link></li>
-            <li><Link href="/privacy" className="hover:text-sky">Privacy</Link></li>
+            <li><Link href="/book" className="hover:text-white">Book a job</Link></li>
+            <li><Link href="/terms" className="hover:text-white">Terms & guarantee</Link></li>
+            <li><Link href="/privacy" className="hover:text-white">Privacy</Link></li>
           </ul>
         </div>
       </div>

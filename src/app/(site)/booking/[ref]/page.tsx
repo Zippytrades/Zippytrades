@@ -14,7 +14,7 @@ export default async function BookingPage({ params, searchParams }: { params: Pr
   if (!booking) notFound();
 
   return (
-    <div className="bg-ice py-12">
+    <div className="bg-mist py-12">
       <div className="container-x max-w-2xl">
         <h1 className="mb-6 text-3xl font-bold tracking-tight">Your booking</h1>
         <BookingStatus booking={booking} />

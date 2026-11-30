@@ -33,7 +33,7 @@ export default async function Services() {
                       <input type="hidden" name="id" value={s.id} />
                       <span className="min-w-48 flex-1 font-semibold">{s.name}</span>
                       <label className="flex items-center gap-2 text-sm">$<input name="fee" type="number" step="1" min="1" defaultValue={s.calloutFeeCents / 100} className="input w-24 py-2" /></label>
-                      <label className="flex items-center gap-2 text-sm"><input type="checkbox" name="active" defaultChecked={s.active} className="accent-brand" /> Active</label>
+                      <label className="flex items-center gap-2 text-sm"><input type="checkbox" name="active" defaultChecked={s.active} className="accent-forest" /> Active</label>
                       <button className="btn-ghost px-3 py-2 text-xs">Save</button>
                     </form>
                   </li>

@@ -1,26 +1,35 @@
 @import "tailwindcss";
 
 /*
- * ZIPPY TRADES BRAND: "Forward Z", navy & electric blue (approved).
- * Navy #0E1F3D · Electric Baby Blue #5CC8FF · Bolt Blue #1677C9 · Ice #EBF6FF
- * Outfit Bold for logo/headings, Inter for body. Email colours mirrored in src/lib/emailLayout.ts.
+ * ZIPPY TRADES BRAND: coral & forest green (final).
+ * Forest #17423D · Zippy Coral #F07167 · Deep Coral #C2463C · Blush #FBDAD6 · Mist #DCE9E4 · Cream #F7F5F0 · Charcoal #1E2422
+ * Balance: ~60% cream, 25% forest, 15% coral. Charcoal (not white) text on coral.
+ * Email colours mirrored in src/lib/emailLayout.ts.
  */
 :root {
-  --brand: #1677c9; /* Bolt Blue: primary actions */
-  --brand-dark: #0f5fa3;
-  --sky: #5cc8ff; /* Electric Baby Blue: highlights, arrows, badges */
-  --ice: #ebf6ff;
-  --ink: #0e1f3d; /* Navy: text, dark sections */
-  --muted: #5a6b86;
-  --surface: #ebf6ff;
-  --line: #d6e3f2;
+  --brand: #f07167; /* Zippy Coral: "Book a job" buttons, logo arrow, highlights */
+  --brand-dark: #e65c52;
+  --deep: #c2463c; /* Deep Coral: links and small coral text on light */
+  --forest: #17423d; /* logo, headings, header, dark sections */
+  --forest-dark: #123531;
+  --blush: #fbdad6;
+  --mist: #dce9e4;
+  --cream: #f7f5f0; /* main background */
+  --ink: #1e2422; /* Charcoal: body text, text on coral */
+  --muted: #5d6b67;
+  --surface: #f7f5f0;
+  --line: #e2ded4;
 }
 
 @theme inline {
   --color-brand: var(--brand);
   --color-brand-dark: var(--brand-dark);
-  --color-sky: var(--sky);
-  --color-ice: var(--ice);
+  --color-deep: var(--deep);
+  --color-forest: var(--forest);
+  --color-forest-dark: var(--forest-dark);
+  --color-blush: var(--blush);
+  --color-mist: var(--mist);
+  --color-cream: var(--cream);
   --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-surface: var(--surface);
@@ -30,25 +39,29 @@
 }
 
 body {
-  background: #fff;
+  background: var(--cream);
   color: var(--ink);
 }
 
 h1, h2, h3 {
   font-family: var(--font-display-face), var(--font-body), sans-serif;
+  color: var(--forest);
+}
+.bg-forest :is(h1, h2, h3), .bg-brand :is(h1, h2, h3) {
+  color: inherit;
 }
 
 @utility btn {
-  @apply inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3 font-display font-bold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-60;
+  @apply inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3 font-display font-bold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest disabled:cursor-not-allowed disabled:opacity-60;
 }
 @utility btn-primary {
-  @apply btn bg-brand text-white shadow-[0_8px_24px_-10px_rgba(22,119,201,0.8)] hover:bg-brand-dark;
+  @apply btn bg-brand text-ink shadow-[0_8px_24px_-12px_rgba(240,113,103,0.9)] hover:bg-brand-dark;
 }
 @utility btn-accent {
-  @apply btn bg-sky text-ink shadow-[0_8px_24px_-10px_rgba(92,200,255,0.9)] hover:brightness-105;
+  @apply btn bg-brand text-ink shadow-[0_8px_24px_-12px_rgba(240,113,103,0.9)] hover:bg-brand-dark;
 }
 @utility btn-ghost {
-  @apply btn border border-line bg-white text-ink hover:bg-ice;
+  @apply btn border border-line bg-white text-ink hover:bg-mist;
 }
 @utility btn-outline-light {
   @apply btn border border-white/25 text-white hover:bg-white/10;
@@ -60,7 +73,7 @@ h1, h2, h3 {
   @apply rounded-2xl border border-line bg-white;
 }
 @utility input {
-  @apply w-full rounded-xl border border-line bg-white px-4 py-3 text-base text-ink placeholder:text-slate-400 focus:border-brand focus:ring-2 focus:ring-brand/20 focus:outline-none;
+  @apply w-full rounded-xl border border-line bg-white px-4 py-3 text-base text-ink placeholder:text-slate-400 focus:border-forest focus:ring-2 focus:ring-forest/15 focus:outline-none;
 }
 @utility label {
   @apply mb-1.5 block text-sm font-semibold text-ink;

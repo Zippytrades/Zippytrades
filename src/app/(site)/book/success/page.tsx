@@ -27,18 +27,18 @@ export default async function Success({ searchParams }: { searchParams: Promise<
   if (!booking) notFound();
 
   return (
-    <div className="bg-ice py-12">
+    <div className="bg-mist py-12">
       <div className="container-x max-w-2xl">
         <div className="mb-8 text-center">
           <LogoMark className="mx-auto h-16 w-16" />
-          <h1 className="mt-4 text-3xl font-bold tracking-tight">Request received! <span className="text-brand">We&apos;re on it.</span></h1>
+          <h1 className="mt-4 text-3xl font-bold tracking-tight">Request received! <span className="text-deep">We&apos;re on it.</span></h1>
           <p className="mt-2 text-muted">
             We&apos;ve emailed and texted you a copy. We&apos;ll confirm your tradie and arrival window shortly.
           </p>
         </div>
         <BookingStatus booking={booking} />
         <p className="mt-6 text-center text-sm text-muted">
-          Bookmark this page to check your booking any time. <Link href="/" className="font-semibold text-brand">Back to home</Link>
+          Bookmark this page to check your booking any time. <Link href="/" className="font-semibold text-deep">Back to home</Link>
         </p>
       </div>
     </div>

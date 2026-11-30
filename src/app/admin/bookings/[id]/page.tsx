@@ -29,7 +29,7 @@ export default async function BookingAdmin({ params }: { params: Promise<{ id: s
         <div className="mt-3 flex flex-wrap items-center gap-3">
           <h1 className="text-2xl font-extrabold">{b.ref}</h1>
           <StatusBadge status={b.status} />
-          {b.sameDayEligible && <span className="rounded-full bg-sky px-2.5 py-1 text-xs font-extrabold">SAME-DAY GUARANTEE</span>}
+          {b.sameDayEligible && <span className="rounded-full bg-brand px-2.5 py-1 text-xs font-extrabold">SAME-DAY GUARANTEE</span>}
         </div>
 
         <div className="mt-6 grid gap-6 lg:grid-cols-[1.4fr_1fr]">
@@ -39,9 +39,9 @@ export default async function BookingAdmin({ params }: { params: Promise<{ id: s
               <p className="mt-3 whitespace-pre-wrap rounded-xl bg-surface p-4 text-sm">{b.details}</p>
               <dl className="mt-5 grid gap-4 text-sm sm:grid-cols-2">
                 <Item k="Customer" v={b.customerName} />
-                <Item k="Phone" v={<a className="text-brand" href={`tel:${b.phone}`}>{displayPhone(b.phone)}</a>} />
-                <Item k="Email" v={<a className="text-brand" href={`mailto:${b.email}`}>{b.email}</a>} />
-                <Item k="Address" v={<a className="text-brand" target="_blank" href={`https://maps.google.com/?q=${encodeURIComponent(`${b.address}, ${b.suburb} ${brand.state} ${b.postcode}`)}`}>{b.address}, {b.suburb} {b.postcode}</a>} />
+                <Item k="Phone" v={<a className="text-deep" href={`tel:${b.phone}`}>{displayPhone(b.phone)}</a>} />
+                <Item k="Email" v={<a className="text-deep" href={`mailto:${b.email}`}>{b.email}</a>} />
+                <Item k="Address" v={<a className="text-deep" target="_blank" href={`https://maps.google.com/?q=${encodeURIComponent(`${b.address}, ${b.suburb} ${brand.state} ${b.postcode}`)}`}>{b.address}, {b.suburb} {b.postcode}</a>} />
                 <Item k="Requested for" v={`${formatDate(b.preferredDate)} · ${windowLabels[b.preferredWindow]}`} />
                 <Item k="Arrival window" v={b.arrivalWindow ?? "Not set"} />
                 <Item k="Access notes" v={b.accessNotes || "None"} />
@@ -49,11 +49,11 @@ export default async function BookingAdmin({ params }: { params: Promise<{ id: s
                 <Item k="Call-out fee" v={`${money(b.amountCents)} · ${b.paymentStatus}`} />
                 <Item k="Requested at" v={formatDateTime(b.createdAt)} />
                 {b.declineReason && <Item k="Decline reason" v={b.declineReason} />}
-                <Item k="Customer link" v={<a className="text-brand" target="_blank" href={bookingUrl(b)}>Open customer view</a>} />
+                <Item k="Customer link" v={<a className="text-deep" target="_blank" href={bookingUrl(b)}>Open customer view</a>} />
               </dl>
               {b.stripePaymentIntentId && (
                 <p className="mt-4 text-xs text-muted">
-                  Stripe: <a className="text-brand" target="_blank" href={`https://dashboard.stripe.com/payments/${b.stripePaymentIntentId}`}>{b.stripePaymentIntentId}</a>
+                  Stripe: <a className="text-deep" target="_blank" href={`https://dashboard.stripe.com/payments/${b.stripePaymentIntentId}`}>{b.stripePaymentIntentId}</a>
                 </p>
               )}
             </div>

@@ -131,7 +131,7 @@ export function BookingForm(props: {
                     type="button"
                     key={s.id}
                     onClick={() => setServiceId(s.id)}
-                    className={`rounded-xl border p-4 text-left transition ${serviceId === s.id ? "border-brand bg-brand/5 ring-2 ring-brand/20" : "border-line hover:border-slate-300"}`}
+                    className={`rounded-xl border p-4 text-left transition ${serviceId === s.id ? "border-forest bg-mist/60 ring-2 ring-forest/15" : "border-line hover:border-slate-300"}`}
                   >
                     <span className="flex items-start justify-between gap-2">
                       <span className="font-bold">{s.name}</span>
@@ -163,7 +163,7 @@ export function BookingForm(props: {
                   type="button"
                   key={d}
                   onClick={() => setDate(d)}
-                  className={`rounded-xl border px-2 py-3 text-center transition ${date === d ? "border-brand bg-brand text-white" : "border-line hover:border-slate-300"}`}
+                  className={`rounded-xl border px-2 py-3 text-center transition ${date === d ? "border-forest bg-forest text-white" : "border-line hover:border-slate-300"}`}
                 >
                   <span className="block text-xs font-bold">{l.top}</span>
                   <span className={`block text-xs ${date === d ? "text-white/80" : "text-muted"}`}>{l.bottom}</span>
@@ -171,7 +171,7 @@ export function BookingForm(props: {
               );
             })}
           </div>
-          <div className={`mt-4 flex items-start gap-3 rounded-xl px-4 py-3 text-sm ${sameDay ? "bg-sky/20 text-ink" : "bg-surface text-muted"}`}>
+          <div className={`mt-4 flex items-start gap-3 rounded-xl px-4 py-3 text-sm ${sameDay ? "bg-blush text-ink" : "bg-surface text-muted"}`}>
             <TradeIcon name="bolt" className="mt-0.5 h-4 w-4 shrink-0" />
             {sameDay ? (
               <span><b>Same-day guarantee applies.</b> A licensed tradie will be with you today, or your call-out fee is on us.</span>
@@ -185,7 +185,7 @@ export function BookingForm(props: {
           <p className="label mt-6">Preferred time</p>
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
             {windows.map((w) => (
-              <label key={w.v} className={`cursor-pointer rounded-xl border p-3 transition ${win === w.v ? "border-brand bg-brand/5 ring-2 ring-brand/20" : "border-line hover:border-slate-300"}`}>
+              <label key={w.v} className={`cursor-pointer rounded-xl border p-3 transition ${win === w.v ? "border-forest bg-mist/60 ring-2 ring-forest/15" : "border-line hover:border-slate-300"}`}>
                 <input type="radio" name="preferredWindow" value={w.v} checked={win === w.v} onChange={() => setWin(w.v)} className="sr-only" />
                 <span className="block text-sm font-bold">{w.label}</span>
                 <span className="block text-xs text-muted">{w.sub}</span>
@@ -224,7 +224,7 @@ export function BookingForm(props: {
             </dl>
           )}
           {service && (
-            <div className="mt-5 rounded-xl bg-ink p-5 text-white">
+            <div className="mt-5 rounded-xl bg-forest p-5 text-white">
               <div className="flex items-baseline justify-between">
                 <span className="font-bold">Call-out fee</span>
                 <span className="text-2xl font-extrabold">{money(service.fee)}</span>
@@ -236,14 +236,14 @@ export function BookingForm(props: {
             </div>
           )}
           {sameDay && (
-            <p className="mt-4 flex items-center gap-2 rounded-xl bg-sky/20 px-4 py-3 text-sm font-semibold">
+            <p className="mt-4 flex items-center gap-2 rounded-xl bg-blush px-4 py-3 text-sm font-semibold">
               <TradeIcon name="bolt" className="h-4 w-4" /> Covered by our same-day guarantee
             </p>
           )}
           <label className="mt-5 flex items-start gap-3 text-sm">
-            <input type="checkbox" name="agree" onChange={() => setLocalErrors({})} className="mt-0.5 h-5 w-5 rounded border-line accent-brand" />
+            <input type="checkbox" name="agree" onChange={() => setLocalErrors({})} className="mt-0.5 h-5 w-5 rounded border-line accent-forest" />
             <span>
-              I agree to the <Link href="/terms" target="_blank" className="font-semibold text-brand underline">terms and guarantee conditions</Link> and to receive booking updates by SMS and email.
+              I agree to the <Link href="/terms" target="_blank" className="font-semibold text-deep underline">terms and guarantee conditions</Link> and to receive booking updates by SMS and email.
             </span>
           </label>
           <FieldError msg={errors.agree} />

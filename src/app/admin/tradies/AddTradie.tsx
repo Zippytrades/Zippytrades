@@ -21,7 +21,7 @@ export function AddTradie({ trades }: { trades: { slug: string; name: string }[]
         <div className="flex flex-wrap gap-3">
           {trades.map((t) => (
             <label key={t.slug} className="flex items-center gap-2 text-sm">
-              <input type="checkbox" name="tradeSlugs" value={t.slug} defaultChecked={t.slug === "electrical"} className="accent-brand" /> {t.name}
+              <input type="checkbox" name="tradeSlugs" value={t.slug} defaultChecked={t.slug === "electrical"} className="accent-forest" /> {t.name}
             </label>
           ))}
         </div>

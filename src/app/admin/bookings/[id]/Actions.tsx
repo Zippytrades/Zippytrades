@@ -18,7 +18,7 @@ export function Actions({ booking: b, tradies }: { booking: B; tradies: { id: st
   return (
     <div className="space-y-4">
       {b.status === "REQUESTED" && (
-        <form action={confirm} className="card space-y-4 border-brand p-6">
+        <form action={confirm} className="card space-y-4 border-forest p-6">
           <h3 className="text-lg font-bold">Confirm this job</h3>
           <input type="hidden" name="id" value={b.id} />
           <div>
@@ -27,7 +27,7 @@ export function Actions({ booking: b, tradies }: { booking: B; tradies: { id: st
               <option value="">No one yet</option>
               {tradies.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}
             </select>
-            {tradies.length === 0 && <p className="mt-1 text-xs text-muted">No tradies yet. <Link href="/admin/tradies" className="text-brand">Add one</Link></p>}
+            {tradies.length === 0 && <p className="mt-1 text-xs text-muted">No tradies yet. <Link href="/admin/tradies" className="text-deep">Add one</Link></p>}
           </div>
           <div>
             <label className="label" htmlFor="arrivalWindow">Arrival window</label>
@@ -43,7 +43,7 @@ export function Actions({ booking: b, tradies }: { booking: B; tradies: { id: st
       )}
 
       {["CONFIRMED", "ON_THE_WAY"].includes(b.status) && (
-        <form action={otw} className="card space-y-4 border-brand p-6">
+        <form action={otw} className="card space-y-4 border-forest p-6">
           <h3 className="text-lg font-bold">Tradie on the way</h3>
           <input type="hidden" name="id" value={b.id} />
           <div>
