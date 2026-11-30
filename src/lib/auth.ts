@@ -4,8 +4,10 @@ export const ADMIN_COOKIE = "zt_admin";
 const enc = new TextEncoder();
 
 function secret() {
-  const s = process.env.AUTH_SECRET;
-  if (!s || s.length < 16) throw new Error("AUTH_SECRET must be set (16+ characters)");
+  // AUTH_SECRET is optional: without it, the session key is derived from ADMIN_PASSWORD
+  // (changing the password then logs everyone out, which is fine for a single admin).
+  const s = process.env.AUTH_SECRET || (process.env.ADMIN_PASSWORD ? `zippy-admin:${process.env.ADMIN_PASSWORD}` : "");
+  if (!s) throw new Error("ADMIN_PASSWORD must be set");
   return s;
 }
 
