@@ -18,7 +18,7 @@ const trades = [
       { slug: "power-points", name: "Power points & switches", description: "New, moved or replaced power points, USB outlets and switches.", calloutFeeCents: 9900, priceNote: "Includes call-out and first 30 mins labour." },
       { slug: "lighting", name: "Lighting installation", description: "Downlights, pendants, outdoor and sensor lights installed or replaced.", calloutFeeCents: 9900, priceNote: "Includes call-out and first 30 mins labour." },
       { slug: "ceiling-fans", name: "Ceiling fans", description: "Supply-and-install or install-only ceiling fans, with or without lights.", calloutFeeCents: 9900, priceNote: "Includes call-out and first 30 mins labour." },
-      { slug: "smoke-alarms", name: "Smoke alarms", description: "Queensland-compliant interconnected photoelectric smoke alarms, tested and certified.", calloutFeeCents: 9900, priceNote: "Includes call-out and first 30 mins labour." },
+      { slug: "smoke-alarms", name: "Smoke alarms", description: "Compliant smoke alarms installed, tested and certified to current standards.", calloutFeeCents: 9900, priceNote: "Includes call-out and first 30 mins labour." },
       { slug: "switchboard", name: "Switchboard & safety switch", description: "Safety switch installs, switchboard inspections and upgrades.", calloutFeeCents: 9900, priceNote: "Includes call-out and inspection. Upgrades quoted on site." },
       { slug: "emergency", name: "Urgent electrical", description: "Sparking, burning smell, or no power at all. We prioritise these jobs.", calloutFeeCents: 14900, priceNote: "Priority call-out and first 30 mins labour." },
     ],

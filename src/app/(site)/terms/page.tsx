@@ -9,13 +9,13 @@ export default function Terms() {
   const cutoff = cutoffLabel();
   return (
     <div className="container-x max-w-3xl py-14">
-      <h1 className="text-3xl font-extrabold tracking-tight">Terms & same-day guarantee</h1>
+      <h1 className="text-3xl font-black tracking-tight">Terms & same-day guarantee</h1>
       <p className="mt-2 text-sm text-muted">Last updated {new Date().getFullYear()}</p>
-      <div className="mt-8 space-y-8 leading-relaxed text-slate-700 [&_h2]:mb-2 [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-ink [&_li]:ml-5 [&_li]:list-disc">
+      <div className="mt-8 space-y-8 leading-relaxed text-ink/80 [&_h2]:mb-2 [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-ink [&_li]:ml-5 [&_li]:list-disc">
         <section id="guarantee">
           <h2>Same-day guarantee</h2>
           <p>
-            If you request a job for today through our website before {cutoff} (Brisbane time) and we confirm it, we&apos;ll have a licensed tradie
+            If you request a job for today through our website before {cutoff} (local time) and we confirm it, we&apos;ll have a licensed tradie
             attend the same day. If we don&apos;t attend that day, we&apos;ll waive your call-out fee.
           </p>
           <ul className="mt-2">

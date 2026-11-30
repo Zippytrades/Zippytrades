@@ -9,7 +9,7 @@ export default function Login() {
   return (
     <div className="grid min-h-screen place-items-center p-5">
       <form action={action} className="card w-full max-w-sm p-8">
-        <Logo />
+        <div className="pt-3 text-center"><Logo className="text-[28px]" /></div>
         <h1 className="mt-6 text-xl font-bold">Dashboard login</h1>
         <label className="label mt-5" htmlFor="password">Password</label>
         <input id="password" name="password" type="password" className="input" autoFocus required />

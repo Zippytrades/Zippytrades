@@ -17,9 +17,9 @@ export default async function BookPage({ searchParams }: { searchParams: Promise
   const days = Array.from({ length: 8 }, (_, i) => addDays(today, i));
 
   return (
-    <div className="bg-surface py-10 sm:py-14">
+    <div className="bg-cream py-10 sm:py-14">
       <div className="container-x max-w-3xl">
-        <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">Book a job</h1>
+        <h1 className="text-3xl font-black tracking-tight sm:text-4xl">Book a job</h1>
         <p className="mt-2 text-muted">Takes about 2 minutes. You&apos;re only charged once we confirm.</p>
         {sp.cancelled && (
           <p className="mt-5 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">

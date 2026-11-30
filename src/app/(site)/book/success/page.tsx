@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { LogoMark } from "@/components/Logo";
 import { BookingStatus } from "@/components/BookingStatus";
 import { finaliseCheckout } from "@/lib/bookings";
 import { config } from "@/lib/config";
@@ -26,11 +27,11 @@ export default async function Success({ searchParams }: { searchParams: Promise<
   if (!booking) notFound();
 
   return (
-    <div className="bg-surface py-12">
+    <div className="bg-cream py-12">
       <div className="container-x max-w-2xl">
         <div className="mb-8 text-center">
-          <div className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-accent text-3xl">⚡</div>
-          <h1 className="mt-4 text-3xl font-extrabold tracking-tight">Request received!</h1>
+          <LogoMark className="mx-auto h-16 w-16 text-[30px]" />
+          <h1 className="mt-4 text-3xl font-black tracking-tight">Request received! <span className="font-script text-[1.2em] font-normal text-brand">We&apos;re on it.</span></h1>
           <p className="mt-2 text-muted">
             We&apos;ve emailed and texted you a copy. We&apos;ll confirm your tradie and arrival window shortly.
           </p>

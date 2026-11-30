@@ -23,7 +23,7 @@ Same-day trades booking website: public site, job-request booking, Stripe paymen
 6. Press **Mark job complete**: thank-you email + SMS (with review link if set).
 7. If you can't take a job, press **Decline**: the hold is released (or refunded if already charged) and the customer is told.
 
-Same-day guarantee: requests for *today* made before `SAME_DAY_CUTOFF_HOUR` (Brisbane time, default 2pm) are flagged **SAME DAY** and sorted to the top of the dashboard.
+Same-day guarantee: requests for *today* made before `SAME_DAY_CUTOFF_HOUR` (business local time, default 2pm) are flagged **SAME DAY** and sorted to the top of the dashboard.
 
 Card holds last about 7 days in Stripe, so confirm or decline jobs within that time (same-day jobs are well within it).
 
@@ -51,12 +51,14 @@ Trades and services are database rows, not code.
 - Call-out fees and on/off toggles for each service are editable in `/admin/services`.
 - Add subcontractors (and which trades they do) in `/admin/tradies`.
 
-## Swapping in the final brand
+## Brand
 
-- Colours: CSS variables at the top of `src/app/globals.css`, plus the three constants at the top of `src/lib/emailLayout.ts`.
-- Logo: `src/components/Logo.tsx` (replace with `<Image src="/logo.svg" .../>` and put the file in `public/`). Also replace `src/app/favicon.ico`.
-- Name, phone, email, ABN, licence: `src/lib/brand.ts` / env vars.
-- Font: `src/app/layout.tsx` (currently Plus Jakarta Sans).
+Approved retro pink brand: Bubblegum `#F49AB5`, Cherry `#D64566`, Mint `#8FD3C1`, Cream `#FFF3E0`, Chocolate `#3D2A26`. Fonts: Yellowtail (script wordmark and accents) and Nunito (everything else).
+
+- Colours: CSS variables at the top of `src/app/globals.css`, mirrored in `src/lib/emailLayout.ts`.
+- Logo: `src/components/Logo.tsx` (script "Zippy", roofline, swoosh, TRADES ribbon; variants for cream, pink and chocolate backgrounds). `public/email-logo.png` is the email header version.
+- Favicon / app icon: `src/app/icon.svg` and `src/app/apple-icon.png`.
+- Location: `NEXT_PUBLIC_CITY` (`adelaide` default, or `brisbane`) sets the timezone for the same-day cutoff, the state for licence wording and the service area text. Presets are in `src/lib/location.ts`.
 
 ## Where things live
 

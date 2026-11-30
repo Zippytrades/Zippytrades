@@ -1,7 +1,9 @@
+import { location } from "./location";
+
 export const config = {
   siteUrl: (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, ""),
-  timezone: "Australia/Brisbane",
-  /** Requests received before this hour (Brisbane time) qualify for the same-day guarantee. */
+  timezone: location.timezone,
+  /** Requests received before this hour (local time) qualify for the same-day guarantee. */
   sameDayCutoffHour: Number(process.env.SAME_DAY_CUTOFF_HOUR || 14),
   /** Where new-job alerts go. */
   adminEmail: process.env.ADMIN_NOTIFY_EMAIL || "",

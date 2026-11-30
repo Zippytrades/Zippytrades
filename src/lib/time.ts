@@ -2,7 +2,7 @@ import { config } from "./config";
 
 const tz = config.timezone;
 
-/** Parts of "now" in Brisbane time. */
+/** Parts of "now" in local business time. */
 export function brisbaneNow(now = new Date()) {
   const parts = new Intl.DateTimeFormat("en-AU", {
     timeZone: tz,
@@ -16,7 +16,7 @@ export function brisbaneNow(now = new Date()) {
   return { year: get("year"), month: get("month"), day: get("day"), hour: get("hour") % 24 };
 }
 
-/** Today's date in Brisbane as YYYY-MM-DD. */
+/** Today's date (business timezone) as YYYY-MM-DD. */
 export function brisbaneToday(now = new Date()) {
   const { year, month, day } = brisbaneNow(now);
   return `${year}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`;

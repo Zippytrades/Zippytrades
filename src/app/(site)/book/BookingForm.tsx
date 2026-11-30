@@ -163,15 +163,15 @@ export function BookingForm(props: {
                   type="button"
                   key={d}
                   onClick={() => setDate(d)}
-                  className={`rounded-xl border px-2 py-3 text-center transition ${date === d ? "border-brand bg-brand text-white" : "border-line hover:border-slate-300"}`}
+                  className={`rounded-xl border px-2 py-3 text-center transition ${date === d ? "border-brand bg-brand text-cream" : "border-line hover:border-slate-300"}`}
                 >
                   <span className="block text-xs font-bold">{l.top}</span>
-                  <span className={`block text-xs ${date === d ? "text-blue-100" : "text-muted"}`}>{l.bottom}</span>
+                  <span className={`block text-xs ${date === d ? "text-cream/80" : "text-muted"}`}>{l.bottom}</span>
                 </button>
               );
             })}
           </div>
-          <div className={`mt-4 flex items-start gap-3 rounded-xl px-4 py-3 text-sm ${sameDay ? "bg-accent/25 text-ink" : "bg-surface text-muted"}`}>
+          <div className={`mt-4 flex items-start gap-3 rounded-xl px-4 py-3 text-sm ${sameDay ? "bg-mint/40 text-ink" : "bg-surface text-muted"}`}>
             <TradeIcon name="bolt" className="mt-0.5 h-4 w-4 shrink-0" />
             {sameDay ? (
               <span><b>Same-day guarantee applies.</b> A licensed tradie will be with you today, or your call-out fee is on us.</span>
@@ -224,19 +224,19 @@ export function BookingForm(props: {
             </dl>
           )}
           {service && (
-            <div className="mt-5 rounded-xl bg-ink p-5 text-white">
+            <div className="mt-5 rounded-xl border-2 border-ink bg-ink p-5 text-cream">
               <div className="flex items-baseline justify-between">
                 <span className="font-bold">Call-out fee</span>
                 <span className="text-2xl font-extrabold">{money(service.fee)}</span>
               </div>
-              <p className="mt-1 text-xs text-slate-400">Incl. GST. {service.priceNote}</p>
-              <p className="mt-3 text-sm text-slate-200">
+              <p className="mt-1 text-xs text-cream/60">Incl. GST. {service.priceNote}</p>
+              <p className="mt-3 text-sm text-cream/90">
                 We&apos;ll place a <b>hold</b> on your card now. You&apos;re only charged once we confirm your job, and the hold is released if we can&apos;t take it.
               </p>
             </div>
           )}
           {sameDay && (
-            <p className="mt-4 flex items-center gap-2 rounded-xl bg-accent/25 px-4 py-3 text-sm font-semibold">
+            <p className="mt-4 flex items-center gap-2 rounded-xl bg-mint/40 px-4 py-3 text-sm font-semibold">
               <TradeIcon name="bolt" className="h-4 w-4" /> Covered by our same-day guarantee
             </p>
           )}
