@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import { Nunito, Yellowtail } from "next/font/google";
+import { Inter, Outfit } from "next/font/google";
 import { brand } from "@/lib/brand";
 import { config } from "@/lib/config";
 import "./globals.css";
 
-const body = Nunito({ variable: "--font-body", subsets: ["latin"] });
-const script = Yellowtail({ variable: "--font-script-face", weight: "400", subsets: ["latin"] });
+const body = Inter({ variable: "--font-body", subsets: ["latin"] });
+const display = Outfit({ variable: "--font-display-face", weight: ["500", "600", "700", "800"], subsets: ["latin"] });
 
 export const metadata: Metadata = {
   metadataBase: new URL(config.siteUrl),
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en-AU">
-      <body className={`${body.variable} ${script.variable} font-sans antialiased`}>{children}</body>
+      <body className={`${body.variable} ${display.variable} font-sans antialiased`}>{children}</body>
     </html>
   );
 }

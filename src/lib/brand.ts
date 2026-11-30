@@ -7,7 +7,7 @@ import { location } from "./location";
 export const brand = {
   name: "Zippy Trades",
   shortName: "Zippy",
-  tagline: "Friendly tradies, there in a zip!",
+  tagline: "Friendly tradies, there in a zip.",
   city: location.city,
   state: location.state,
   stateName: location.stateName,

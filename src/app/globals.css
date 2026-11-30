@@ -1,69 +1,69 @@
 @import "tailwindcss";
 
 /*
- * ZIPPY TRADES BRAND: retro pink palette (approved).
- * Bubblegum #F49AB5 · Cherry #D64566 · Mint #8FD3C1 · Cream #FFF3E0 · Chocolate #3D2A26
- * Email colours are mirrored in src/lib/emailLayout.ts.
+ * ZIPPY TRADES BRAND: "Forward Z", navy & electric blue (approved).
+ * Navy #0E1F3D · Electric Baby Blue #5CC8FF · Bolt Blue #1677C9 · Ice #EBF6FF
+ * Outfit Bold for logo/headings, Inter for body. Email colours mirrored in src/lib/emailLayout.ts.
  */
 :root {
-  --brand: #d64566; /* Cherry: primary actions */
-  --brand-dark: #b9324f;
-  --pink: #f49ab5; /* Bubblegum */
-  --mint: #8fd3c1;
-  --cream: #fff3e0;
-  --ink: #3d2a26; /* Chocolate: text, outlines, dark sections */
-  --muted: #7d6660;
-  --surface: #fff3e0;
-  --line: #ead7c2;
+  --brand: #1677c9; /* Bolt Blue: primary actions */
+  --brand-dark: #0f5fa3;
+  --sky: #5cc8ff; /* Electric Baby Blue: highlights, arrows, badges */
+  --ice: #ebf6ff;
+  --ink: #0e1f3d; /* Navy: text, dark sections */
+  --muted: #5a6b86;
+  --surface: #ebf6ff;
+  --line: #d6e3f2;
 }
 
 @theme inline {
   --color-brand: var(--brand);
   --color-brand-dark: var(--brand-dark);
-  --color-pink: var(--pink);
-  --color-mint: var(--mint);
-  --color-cream: var(--cream);
+  --color-sky: var(--sky);
+  --color-ice: var(--ice);
   --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-surface: var(--surface);
   --color-line: var(--line);
   --font-sans: var(--font-body), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-  --font-script: var(--font-script-face), "Brush Script MT", cursive;
+  --font-display: var(--font-display-face), var(--font-body), ui-sans-serif, system-ui, sans-serif;
 }
 
 body {
-  background: #fffaf3;
+  background: #fff;
   color: var(--ink);
 }
 
-/* Retro signwriter offset shadow */
-.retro-shadow {
-  text-shadow: 3px 3px 0 var(--ink);
+h1, h2, h3 {
+  font-family: var(--font-display-face), var(--font-body), sans-serif;
 }
 
 @utility btn {
-  @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-ink px-6 py-3 font-extrabold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand active:translate-x-[2px] active:translate-y-[2px] active:shadow-none disabled:cursor-not-allowed disabled:opacity-60;
+  @apply inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3 font-display font-bold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-60;
 }
 @utility btn-primary {
-  @apply btn bg-brand text-cream shadow-[3px_3px_0_var(--ink)] hover:bg-brand-dark;
+  @apply btn bg-brand text-white shadow-[0_8px_24px_-10px_rgba(22,119,201,0.8)] hover:bg-brand-dark;
 }
 @utility btn-accent {
-  @apply btn bg-pink text-ink shadow-[3px_3px_0_var(--ink)] hover:brightness-105;
+  @apply btn bg-sky text-ink shadow-[0_8px_24px_-10px_rgba(92,200,255,0.9)] hover:brightness-105;
 }
 @utility btn-ghost {
-  @apply btn bg-white text-ink hover:bg-cream;
+  @apply btn border border-line bg-white text-ink hover:bg-ice;
+}
+@utility btn-outline-light {
+  @apply btn border border-white/25 text-white hover:bg-white/10;
 }
 @utility btn-danger {
-  @apply btn border-red-300 bg-white text-red-700 hover:bg-red-50;
+  @apply btn border border-red-200 bg-white text-red-700 hover:bg-red-50;
 }
 @utility card {
-  @apply rounded-2xl border-[1.5px] border-ink bg-white;
+  @apply rounded-2xl border border-line bg-white;
 }
 @utility input {
-  @apply w-full rounded-xl border-[1.5px] border-line bg-white px-4 py-3 text-base text-ink placeholder:text-[#b8a59c] focus:border-brand focus:ring-2 focus:ring-brand/20 focus:outline-none;
+  @apply w-full rounded-xl border border-line bg-white px-4 py-3 text-base text-ink placeholder:text-slate-400 focus:border-brand focus:ring-2 focus:ring-brand/20 focus:outline-none;
 }
 @utility label {
-  @apply mb-1.5 block text-sm font-bold text-ink;
+  @apply mb-1.5 block text-sm font-semibold text-ink;
 }
 @utility container-x {
   @apply mx-auto w-full max-w-6xl px-5 sm:px-8;

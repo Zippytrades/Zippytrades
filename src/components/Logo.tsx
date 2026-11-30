@@ -1,51 +1,42 @@
 /**
- * Zippy Trades wordmark: retro script "Zippy", roofline, cherry swoosh and TRADES ribbon.
- * Sized with font-size, so pass a text-* class (e.g. "text-[30px]") to scale it.
- * Variants: "light" for cream/white backgrounds, "pink" for bubblegum, "dark" for chocolate.
+ * Zippy Trades "Forward Z" logo: Z with a forward arrow, lowercase "zippy", "trades" beneath.
+ * Scales with font-size: pass a text-* class (e.g. "text-[22px]").
+ * variant "dark" = for navy/blue backgrounds (white Z + wordmark), "light" = for white/ice backgrounds (navy).
  */
-export function Logo({ variant = "light", className = "text-[26px]" }: { variant?: "light" | "pink" | "dark"; className?: string }) {
-  const word = variant === "light" ? "var(--pink)" : variant === "dark" ? "var(--pink)" : "var(--cream)";
-  const shadow = variant === "dark" ? "#1f1412" : "var(--ink)";
-  const roof = variant === "dark" ? "var(--cream)" : "var(--ink)";
-  const ribbon = variant === "dark" ? "var(--mint)" : "var(--brand)";
-  const ribbonText = variant === "dark" ? "var(--ink)" : "var(--cream)";
-  const swoosh = variant === "dark" ? "var(--mint)" : "var(--brand)";
-
+export function ZMark({ color = "currentColor", arrow = "var(--sky)", className = "" }: { color?: string; arrow?: string; className?: string }) {
   return (
-    <span className={`relative inline-flex select-none flex-col items-center leading-none ${className}`} aria-label="Zippy Trades" role="img">
-      {/* roofline */}
-      <svg viewBox="0 0 100 24" className="absolute left-1/2 top-[-0.32em] h-[0.6em] w-[2.4em] -translate-x-[40%]" aria-hidden>
-        <path d="M6 22 50 3l44 19" fill="none" stroke={roof} strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-      {/* sparkle */}
-      <svg viewBox="0 0 20 20" className="absolute right-[-0.45em] top-[-0.1em] h-[0.42em] w-[0.42em]" aria-hidden>
-        <path d="M10 0c.8 5 4.2 9.2 10 10-5.8.8-9.2 5-10 10-.8-5-4.2-9.2-10-10 5.8-.8 9.2-5 10-10Z" fill="var(--mint)" />
-      </svg>
-      <span
-        className="relative z-10 font-script text-[1.9em] leading-[0.95] tracking-[-0.01em]"
-        style={{ color: word, textShadow: `0.06em 0.06em 0 ${shadow}`, WebkitTextStroke: `0.012em ${shadow}` }}
-      >
-        Zippy
-      </span>
-      {/* swoosh */}
-      <svg viewBox="0 0 100 10" className="relative z-20 -mt-[0.5em] mb-[0.12em] h-[0.3em] w-[3.6em]" aria-hidden>
-        <path d="M2 7C30 3 70 2 98 4" fill="none" stroke={swoosh} strokeWidth="4" strokeLinecap="round" />
-      </svg>
-      <span
-        className="relative z-10 -mt-[0.05em] px-[0.9em] py-[0.12em] text-[0.42em] font-black uppercase tracking-[0.28em]"
-        style={{ background: ribbon, color: ribbonText, clipPath: "polygon(0 50%, 0.7em 0, calc(100% - 0.7em) 0, 100% 50%, calc(100% - 0.7em) 100%, 0.7em 100%)" }}
-      >
-        Trades
+    <svg viewBox="0 0 64 56" className={className} aria-hidden>
+      <path d="M8 9h40L12 44h18" fill="none" stroke={color} strokeWidth="9" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M33 44h17m-7-8 8 8-8 8" fill="none" stroke={arrow} strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+export function Logo({ variant = "light", className = "text-[22px]", showTrades = true }: { variant?: "light" | "dark"; className?: string; showTrades?: boolean }) {
+  const main = variant === "dark" ? "#ffffff" : "var(--ink)";
+  const sub = variant === "dark" ? "var(--sky)" : "var(--brand)";
+  return (
+    <span className={`inline-flex items-center gap-[0.35em] leading-none ${className}`} role="img" aria-label="Zippy Trades">
+      <ZMark color={main} className="h-[1.75em] w-[2em]" />
+      <span className="flex flex-col items-center">
+        <span className="font-display text-[1.6em] font-bold leading-[0.9] tracking-[-0.03em]" style={{ color: main }}>
+          zippy
+        </span>
+        {showTrades && (
+          <span className="mt-[0.1em] font-display text-[0.62em] font-semibold tracking-[0.32em]" style={{ color: sub }}>
+            trades
+          </span>
+        )}
       </span>
     </span>
   );
 }
 
-/** Compact "Z" app icon, matching the favicon. */
+/** App icon: navy rounded square with the Z-arrow. */
 export function LogoMark({ className = "h-10 w-10" }: { className?: string }) {
   return (
-    <span className={`grid place-items-center rounded-[28%] border-2 border-ink bg-pink ${className}`} aria-hidden>
-      <span className="font-script text-[1.6em] leading-none text-cream" style={{ textShadow: "0.05em 0.05em 0 var(--ink)" }}>Z</span>
+    <span className={`grid place-items-center rounded-[26%] bg-ink ${className}`} aria-hidden>
+      <ZMark color="#fff" className="h-[58%] w-[62%]" />
     </span>
   );
 }

@@ -9,7 +9,7 @@ export default function Terms() {
   const cutoff = cutoffLabel();
   return (
     <div className="container-x max-w-3xl py-14">
-      <h1 className="text-3xl font-black tracking-tight">Terms & same-day guarantee</h1>
+      <h1 className="text-3xl font-bold tracking-tight">Terms & same-day guarantee</h1>
       <p className="mt-2 text-sm text-muted">Last updated {new Date().getFullYear()}</p>
       <div className="mt-8 space-y-8 leading-relaxed text-ink/80 [&_h2]:mb-2 [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-ink [&_li]:ml-5 [&_li]:list-disc">
         <section id="guarantee">

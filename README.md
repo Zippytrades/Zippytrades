@@ -53,10 +53,10 @@ Trades and services are database rows, not code.
 
 ## Brand
 
-Approved retro pink brand: Bubblegum `#F49AB5`, Cherry `#D64566`, Mint `#8FD3C1`, Cream `#FFF3E0`, Chocolate `#3D2A26`. Fonts: Yellowtail (script wordmark and accents) and Nunito (everything else).
+Approved "Forward Z" brand: Navy `#0E1F3D`, Electric Baby Blue `#5CC8FF`, Bolt Blue `#1677C9`, Ice `#EBF6FF`. Fonts: Outfit Bold (logo and headings), Inter (body).
 
 - Colours: CSS variables at the top of `src/app/globals.css`, mirrored in `src/lib/emailLayout.ts`.
-- Logo: `src/components/Logo.tsx` (script "Zippy", roofline, swoosh, TRADES ribbon; variants for cream, pink and chocolate backgrounds). `public/email-logo.png` is the email header version.
+- Logo: `src/components/Logo.tsx` (Z-arrow mark, "zippy" wordmark, "trades" beneath; light and dark variants). `public/email-logo.png` is the email header version.
 - Favicon / app icon: `src/app/icon.svg` and `src/app/apple-icon.png`.
 - Location: `NEXT_PUBLIC_CITY` (`adelaide` default, or `brisbane`) sets the timezone for the same-day cutoff, the state for licence wording and the service area text. Presets are in `src/lib/location.ts`.
 

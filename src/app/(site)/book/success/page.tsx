@@ -27,11 +27,11 @@ export default async function Success({ searchParams }: { searchParams: Promise<
   if (!booking) notFound();
 
   return (
-    <div className="bg-cream py-12">
+    <div className="bg-ice py-12">
       <div className="container-x max-w-2xl">
         <div className="mb-8 text-center">
-          <LogoMark className="mx-auto h-16 w-16 text-[30px]" />
-          <h1 className="mt-4 text-3xl font-black tracking-tight">Request received! <span className="font-script text-[1.2em] font-normal text-brand">We&apos;re on it.</span></h1>
+          <LogoMark className="mx-auto h-16 w-16" />
+          <h1 className="mt-4 text-3xl font-bold tracking-tight">Request received! <span className="text-brand">We&apos;re on it.</span></h1>
           <p className="mt-2 text-muted">
             We&apos;ve emailed and texted you a copy. We&apos;ll confirm your tradie and arrival window shortly.
           </p>

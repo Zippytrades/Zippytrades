@@ -29,7 +29,7 @@ export default async function BookingAdmin({ params }: { params: Promise<{ id: s
         <div className="mt-3 flex flex-wrap items-center gap-3">
           <h1 className="text-2xl font-extrabold">{b.ref}</h1>
           <StatusBadge status={b.status} />
-          {b.sameDayEligible && <span className="rounded-full bg-mint px-2.5 py-1 text-xs font-extrabold">SAME-DAY GUARANTEE</span>}
+          {b.sameDayEligible && <span className="rounded-full bg-sky px-2.5 py-1 text-xs font-extrabold">SAME-DAY GUARANTEE</span>}
         </div>
 
         <div className="mt-6 grid gap-6 lg:grid-cols-[1.4fr_1fr]">

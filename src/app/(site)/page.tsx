@@ -21,32 +21,31 @@ export default async function Home() {
   return (
     <>
       {/* HERO */}
-      <section className="relative overflow-hidden border-b-[1.5px] border-ink bg-pink">
-        <Sparkle className="absolute left-[6%] top-10 h-7 w-7" />
-        <Sparkle className="absolute right-[44%] top-24 hidden h-5 w-5 md:block" />
-        <Sparkle className="absolute bottom-12 right-[8%] h-6 w-6" />
-        <div className="container-x relative grid items-center gap-12 py-14 md:grid-cols-[1.15fr_1fr] md:py-20">
+      <section className="relative overflow-hidden bg-ink text-white">
+        <Chevrons className="absolute bottom-10 right-[46%] hidden h-16 opacity-30 lg:block" />
+        <div className="pointer-events-none absolute -right-48 -top-48 h-[560px] w-[560px] rounded-full bg-brand/40 blur-3xl" />
+        <div className="container-x relative grid items-center gap-12 py-16 md:grid-cols-[1.15fr_1fr] md:py-24">
           <div>
-            <span className="inline-flex items-center gap-2 rounded-full border-2 border-ink bg-mint px-4 py-1.5 text-xs font-black uppercase tracking-widest text-ink">
-              ★ Same-day guarantee
+            <span className="inline-flex items-center gap-2 rounded-full bg-sky/15 px-3.5 py-1.5 font-display text-xs font-bold uppercase tracking-widest text-sky ring-1 ring-sky/40">
+              <Arrow className="h-3 w-3" /> Same-day guarantee
             </span>
-            <h1 className="mt-6 text-4xl font-black leading-[1.02] tracking-tight text-ink sm:text-5xl lg:text-6xl">
+            <h1 className="mt-6 font-display text-4xl font-bold leading-[1.04] tracking-tight sm:text-5xl lg:text-6xl">
               Friendly tradies,
-              <span className="retro-shadow mt-1 block font-script text-[1.25em] font-normal leading-[1.05] text-cream">there in a zip!</span>
+              <span className="block text-sky">there in a zip.</span>
             </h1>
-            <p className="mt-5 max-w-xl text-lg font-semibold leading-relaxed text-ink/80">
+            <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/75">
               Book a licensed electrician online in two minutes. Request before {cutoff} and we&apos;ll be at your door the same day, or your call-out fee is on us.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Link href="/book" className="btn-primary px-8 py-4 text-lg">Book a tradie</Link>
-              <a href={`tel:${brand.phone.replace(/\s/g, "")}`} className="btn-ghost px-8 py-4 text-lg">
+              <Link href="/book" className="btn-accent px-8 py-4 text-lg">Book a tradie <Arrow className="h-4 w-4" /></Link>
+              <a href={`tel:${brand.phone.replace(/\s/g, "")}`} className="btn-outline-light px-8 py-4 text-lg">
                 Call {brand.phone}
               </a>
             </div>
-            <ul className="mt-8 grid gap-2 text-sm font-bold text-ink sm:grid-cols-3">
+            <ul className="mt-8 grid gap-2 text-sm text-white/80 sm:grid-cols-3">
               {["Licensed & insured", Number.isFinite(fromFee) ? `${money(fromFee)} upfront call-out` : "Upfront call-out fee", "Only charged once confirmed"].map((t) => (
                 <li key={t} className="flex items-center gap-2">
-                  <span className="grid h-5 w-5 place-items-center rounded-full bg-cream"><Check /></span> {t}
+                  <span className="text-sky"><Check /></span> {t}
                 </li>
               ))}
             </ul>
@@ -54,22 +53,22 @@ export default async function Home() {
 
           {/* Phone mock: shows the SMS experience */}
           <div className="relative mx-auto w-full max-w-sm">
-            <div className="rotate-[1.5deg] rounded-[2.2rem] border-2 border-ink bg-ink p-3 shadow-[8px_8px_0_var(--brand)]">
-              <div className="rounded-[1.7rem] bg-cream p-5 text-ink">
+            <div className="rounded-[2.2rem] border border-white/15 bg-white/5 p-3 shadow-2xl backdrop-blur">
+              <div className="rounded-[1.7rem] bg-white p-5 text-ink">
                 <div className="flex items-center justify-center gap-2">
-                  <LogoMark className="h-7 w-7 text-[15px]" />
-                  <p className="text-xs font-bold text-muted">Zippy Trades</p>
+                  <LogoMark className="h-7 w-7" />
+                  <p className="text-xs font-semibold text-muted">Zippy Trades</p>
                 </div>
                 <div className="mt-4 space-y-3 text-sm">
                   <Bubble time="9:02am">Thanks Sarah, we&apos;ve got your request. We&apos;ll text you as soon as your tradie is confirmed.</Bubble>
                   <Bubble time="9:14am">Confirmed! Dave will be with you today, 12pm to 2pm.</Bubble>
                   <Bubble time="12:21pm" highlight>
-                    Dave is on the way and should arrive in about 15 minutes 🚐
+                    Dave is on the way and should arrive in about 15 minutes.
                   </Bubble>
                 </div>
               </div>
             </div>
-            <p className="mt-4 text-center text-xs font-semibold text-ink/70">Example messages. You&apos;ll get a text at every step.</p>
+            <p className="mt-4 text-center text-xs text-white/50">Example messages. You&apos;ll get a text at every step.</p>
           </div>
         </div>
       </section>
@@ -84,9 +83,9 @@ export default async function Home() {
                 <Link
                   key={s.id}
                   href={`/book?service=${s.id}`}
-                  className="card group flex flex-col p-6 transition hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[5px_5px_0_var(--pink)]"
+                  className="card group flex flex-col p-6 transition hover:-translate-y-0.5 hover:border-brand hover:shadow-lg"
                 >
-                  <span className="grid h-11 w-11 place-items-center rounded-xl border-[1.5px] border-ink bg-pink text-ink">
+                  <span className="grid h-11 w-11 place-items-center rounded-xl bg-ice text-brand">
                     <TradeIcon name={trade.icon} />
                   </span>
                   <h3 className="mt-4 text-lg font-bold">{s.name}</h3>
@@ -103,7 +102,7 @@ export default async function Home() {
       </section>
 
       {/* HOW IT WORKS */}
-      <section id="how" className="scroll-mt-20 border-y-[1.5px] border-ink bg-cream py-20">
+      <section id="how" className="scroll-mt-20 bg-ice py-20">
         <div className="container-x">
           <SectionHead eyebrow="How it works" title="Booked in 2 minutes. Fixed today." />
           <ol className="mt-12 grid gap-6 md:grid-cols-4">
@@ -114,7 +113,7 @@ export default async function Home() {
               ["Track your tradie", "Get a text when they're on the way, then sit back while it's sorted."],
             ].map(([t, d], i) => (
               <li key={t} className="card relative p-6">
-                <span className="grid h-10 w-10 place-items-center rounded-full border-2 border-ink bg-mint text-sm font-black text-ink">{i + 1}</span>
+                <span className="grid h-10 w-10 place-items-center rounded-full bg-ink font-display text-sm font-bold text-sky">{i + 1}</span>
                 <h3 className="mt-4 text-lg font-bold">{t}</h3>
                 <p className="mt-1.5 text-sm leading-relaxed text-muted">{d}</p>
               </li>
@@ -126,20 +125,17 @@ export default async function Home() {
       {/* GUARANTEE */}
       <section id="guarantee" className="scroll-mt-20 py-20">
         <div className="container-x">
-          <div className="relative overflow-hidden rounded-3xl border-2 border-ink bg-brand p-8 text-cream shadow-[8px_8px_0_var(--ink)] sm:p-12">
-            <Sparkle className="absolute right-10 top-10 h-10 w-10" />
-            <Sparkle className="absolute bottom-10 right-32 h-6 w-6" />
+          <div className="relative overflow-hidden rounded-3xl bg-sky p-8 text-ink sm:p-12">
+            <Chevrons className="absolute -right-4 top-1/2 h-40 -translate-y-1/2 opacity-25" color="var(--ink)" />
             <div className="relative max-w-2xl">
-              <span className="inline-block rounded-full border-2 border-ink bg-mint px-3 py-1 text-xs font-black uppercase tracking-widest text-ink">Our promise</span>
-              <h2 className="mt-4 text-3xl font-black tracking-tight sm:text-4xl">
-                The <span className="retro-shadow font-script text-[1.3em] font-normal">Zippy</span> same-day guarantee
-              </h2>
-              <p className="mt-4 text-lg font-semibold leading-relaxed text-cream/90">
+              <span className="font-display text-sm font-bold uppercase tracking-widest text-ink/70">Our promise</span>
+              <h2 className="mt-3 font-display text-3xl font-bold tracking-tight sm:text-4xl">The Zippy same-day guarantee</h2>
+              <p className="mt-4 text-lg leading-relaxed text-ink/80">
                 Book before {cutoff} on any day and we&apos;ll get a licensed electrician to you that same day. If we don&apos;t, your call-out fee is on us.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
-                <Link href="/book" className="btn-accent px-6 py-3.5">Book same-day</Link>
-                <Link href="/terms#guarantee" className="btn-ghost px-6 py-3.5">Guarantee terms</Link>
+                <Link href="/book" className="btn bg-ink px-6 py-3.5 text-white hover:bg-ink/90">Book same-day <Arrow className="h-4 w-4" /></Link>
+                <Link href="/terms#guarantee" className="btn border border-ink/20 px-6 py-3.5 text-ink hover:bg-white/30">Guarantee terms</Link>
               </div>
             </div>
           </div>
@@ -155,7 +151,7 @@ export default async function Home() {
             ["Kept in the loop", "Texts and emails at every step, from confirmation to 'on the way' to job done."],
           ].map(([t, d]) => (
             <div key={t} className="flex gap-4">
-              <span className="mt-1 grid h-8 w-8 shrink-0 place-items-center rounded-full border-2 border-ink bg-mint text-ink"><Check /></span>
+              <span className="mt-1 grid h-8 w-8 shrink-0 place-items-center rounded-full bg-sky/20 text-brand"><Check /></span>
               <div>
                 <h3 className="font-bold">{t}</h3>
                 <p className="mt-1 text-sm leading-relaxed text-muted">{d}</p>
@@ -167,13 +163,13 @@ export default async function Home() {
 
       {/* MORE TRADES */}
       {soon.length > 0 && (
-        <section className="border-y-[1.5px] border-ink bg-cream py-16">
+        <section className="bg-ice py-16">
           <div className="container-x">
             <SectionHead eyebrow="Coming soon" title="More trades on the way" />
             <div className="mt-10 grid gap-4 sm:grid-cols-3">
               {soon.map((t) => (
                 <div key={t.id} className="card flex items-center gap-4 p-5 opacity-90">
-                  <span className="grid h-11 w-11 place-items-center rounded-xl border-[1.5px] border-ink bg-mint text-ink"><TradeIcon name={t.icon} /></span>
+                  <span className="grid h-11 w-11 place-items-center rounded-xl bg-ice text-brand"><TradeIcon name={t.icon} /></span>
                   <div>
                     <p className="font-bold">{t.name}</p>
                     <p className="text-sm text-muted">{t.description}</p>
@@ -189,7 +185,7 @@ export default async function Home() {
       <section id="faq" className="scroll-mt-20 py-20">
         <div className="container-x max-w-3xl">
           <SectionHead eyebrow="FAQ" title="Good questions" />
-          <div className="mt-10 divide-y divide-line overflow-hidden rounded-2xl border-[1.5px] border-ink bg-white">
+          <div className="mt-10 divide-y divide-line overflow-hidden rounded-2xl border border-line bg-white">
             {[
               ["When am I charged?", "When you book we place a hold on your card for the call-out fee. We only charge it once we confirm your job. If we can't take the job, the hold is released and you pay nothing."],
               ["What does the call-out fee include?", "The tradie's travel to you and the first 30 minutes of labour. If the job needs more time or parts, your tradie will quote it on site before starting."],
@@ -200,7 +196,7 @@ export default async function Home() {
               <details key={q} className="group p-5 [&_summary::-webkit-details-marker]:hidden">
                 <summary className="flex cursor-pointer items-center justify-between gap-4 font-bold">
                   {q}
-                  <span className="text-2xl font-black text-brand transition group-open:rotate-45">+</span>
+                  <span className="text-2xl font-bold text-brand transition group-open:rotate-45">+</span>
                 </summary>
                 <p className="mt-3 text-sm leading-relaxed text-muted">{a}</p>
               </details>
@@ -212,10 +208,10 @@ export default async function Home() {
       {/* CTA */}
       <section className="pb-20">
         <div className="container-x">
-          <div className="flex flex-col items-start justify-between gap-6 rounded-3xl border-2 border-ink bg-ink p-8 text-cream sm:flex-row sm:items-center sm:p-10">
+          <div className="flex flex-col items-start justify-between gap-6 rounded-3xl bg-ink p-8 text-white sm:flex-row sm:items-center sm:p-10">
             <div>
-              <h2 className="text-2xl font-black sm:text-3xl">Something not working? <span className="font-script text-[1.25em] font-normal text-pink">We&apos;ll be there in a zip.</span></h2>
-              <p className="mt-2 text-cream/70">Book in 2 minutes. Only charged once we confirm.</p>
+              <h2 className="font-display text-2xl font-bold sm:text-3xl">Something not working? <span className="text-sky">We&apos;ll be there in a zip.</span></h2>
+              <p className="mt-2 text-white/70">Book in 2 minutes. Only charged once we confirm.</p>
             </div>
             <Link href="/book" className="btn-accent shrink-0 px-8 py-4 text-lg">Book now</Link>
           </div>
@@ -228,8 +224,8 @@ export default async function Home() {
 function SectionHead({ eyebrow, title }: { eyebrow: string; title: string }) {
   return (
     <div className="max-w-2xl">
-      <p className="font-script text-2xl text-brand">{eyebrow}</p>
-      <h2 className="mt-1 text-3xl font-black tracking-tight sm:text-4xl">{title}</h2>
+      <p className="flex items-center gap-2 font-display text-sm font-bold uppercase tracking-widest text-brand"><Arrow className="h-3.5 w-3.5" />{eyebrow}</p>
+      <h2 className="mt-2 font-display text-3xl font-bold tracking-tight sm:text-4xl">{title}</h2>
     </div>
   );
 }
@@ -245,16 +241,26 @@ function Check() {
 function Bubble({ children, time, highlight }: { children: React.ReactNode; time: string; highlight?: boolean }) {
   return (
     <div>
-      <div className={`max-w-[90%] rounded-2xl rounded-bl-md px-4 py-2.5 leading-snug ${highlight ? "bg-brand text-cream" : "border border-line bg-white"}`}>{children}</div>
+      <div className={`max-w-[90%] rounded-2xl rounded-bl-md px-4 py-2.5 leading-snug ${highlight ? "bg-brand text-white" : "bg-ice"}`}>{children}</div>
       <p className="mt-1 pl-1 text-[11px] text-muted">{time}</p>
     </div>
   );
 }
 
-function Sparkle({ className = "" }: { className?: string }) {
+function Arrow({ className = "" }: { className?: string }) {
   return (
-    <svg viewBox="0 0 20 20" className={`pointer-events-none ${className}`} aria-hidden>
-      <path d="M10 0c.8 5 4.2 9.2 10 10-5.8.8-9.2 5-10 10-.8-5-4.2-9.2-10-10 5.8-.8 9.2-5 10-10Z" fill="var(--mint)" stroke="var(--ink)" strokeWidth="0.8" />
+    <svg viewBox="0 0 16 16" className={className} fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <path d="M2 8h11M9 3.5 13.5 8 9 12.5" />
+    </svg>
+  );
+}
+
+function Chevrons({ className = "", color = "var(--sky)" }: { className?: string; color?: string }) {
+  return (
+    <svg viewBox="0 0 120 60" className={`pointer-events-none ${className}`} aria-hidden>
+      {[0, 34, 68].map((x, i) => (
+        <path key={x} d={`M${x + 6} 8l22 22-22 22`} fill="none" stroke={color} strokeOpacity={0.45 + i * 0.25} strokeWidth="10" strokeLinecap="round" strokeLinejoin="round" />
+      ))}
     </svg>
   );
 }

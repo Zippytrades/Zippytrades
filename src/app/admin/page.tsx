@@ -45,7 +45,7 @@ export default async function AdminHome({ searchParams }: { searchParams: Promis
 
         <div className="mt-8 flex flex-wrap gap-2">
           {tabs.map((t) => (
-            <Link key={t.key} href={`/admin?tab=${t.key}`} className={`rounded-full px-4 py-2 text-sm font-bold ${t.key === current.key ? "border-2 border-ink bg-ink text-cream" : "border-2 border-line bg-white text-muted hover:text-ink"}`}>
+            <Link key={t.key} href={`/admin?tab=${t.key}`} className={`rounded-full px-4 py-2 text-sm font-bold ${t.key === current.key ? "bg-ink text-white" : "bg-white text-muted ring-1 ring-line hover:text-ink"}`}>
               {t.label}
             </Link>
           ))}
@@ -78,7 +78,7 @@ export default async function AdminHome({ searchParams }: { searchParams: Promis
                     </td>
                     <td className="px-4 py-3">
                       <p className="font-semibold">
-                        {formatDate(b.preferredDate)} {b.sameDayEligible && <span className="ml-1 rounded bg-mint px-1.5 py-0.5 text-[10px] font-extrabold">SAME DAY</span>}
+                        {formatDate(b.preferredDate)} {b.sameDayEligible && <span className="ml-1 rounded bg-sky px-1.5 py-0.5 text-[10px] font-extrabold">SAME DAY</span>}
                       </p>
                       <p className="text-muted">{b.arrivalWindow || windowLabels[b.preferredWindow]}</p>
                       <p className="text-xs text-muted">Requested {formatDateTime(b.createdAt)}</p>
@@ -101,7 +101,7 @@ export default async function AdminHome({ searchParams }: { searchParams: Promis
 
 function Stat({ label, value, highlight }: { label: string; value: number; highlight?: boolean }) {
   return (
-    <div className={`card p-5 ${highlight ? "bg-pink/40" : ""}`}>
+    <div className={`card p-5 ${highlight ? "bg-sky/20" : ""}`}>
       <p className="text-sm text-muted">{label}</p>
       <p className="mt-1 text-3xl font-extrabold">{value}</p>
     </div>

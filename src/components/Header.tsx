@@ -4,10 +4,10 @@ import { Logo } from "./Logo";
 
 export function Header() {
   return (
-    <header className="sticky top-0 z-40 border-b-[1.5px] border-ink bg-cream/95 backdrop-blur">
-      <div className="container-x flex h-[76px] items-center justify-between gap-4">
-        <Link href="/" aria-label={`${brand.name} home`} className="pt-3">
-          <Logo className="text-[22px]" />
+    <header className="sticky top-0 z-40 border-b border-line bg-white/90 backdrop-blur">
+      <div className="container-x flex h-[70px] items-center justify-between gap-4">
+        <Link href="/" aria-label={`${brand.name} home`}>
+          <Logo className="text-[15px]" />
         </Link>
         <nav className="hidden items-center gap-7 text-sm font-semibold text-muted md:flex">
           <Link href="/#services" className="hover:text-ink">Services</Link>

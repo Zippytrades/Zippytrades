@@ -16,14 +16,14 @@ export function BookingStatus({ booking: b }: { booking: FullBooking }) {
 
   return (
     <div className="card overflow-hidden">
-      <div className="bg-ink p-6 text-cream">
-        <p className="text-xs font-semibold uppercase tracking-wider text-cream/60">Booking {b.ref}</p>
+      <div className="bg-ink p-6 text-white">
+        <p className="text-xs font-semibold uppercase tracking-wider text-white/60">Booking {b.ref}</p>
         <h2 className="mt-1 text-2xl font-extrabold">{b.service.name}</h2>
-        <p className="mt-1 text-cream/80">
+        <p className="mt-1 text-white/80">
           {formatDate(b.preferredDate)} · {b.arrivalWindow || windowLabels[b.preferredWindow]}
         </p>
         {b.sameDayEligible && !closed && (
-          <span className="mt-3 inline-block rounded-full bg-mint px-3 py-1 text-xs font-extrabold text-ink">Same-day guarantee</span>
+          <span className="mt-3 inline-block rounded-full bg-sky px-3 py-1 text-xs font-extrabold text-ink">Same-day guarantee</span>
         )}
       </div>
 
@@ -42,7 +42,7 @@ export function BookingStatus({ booking: b }: { booking: FullBooking }) {
               const done = i <= idx;
               return (
                 <li key={s.key} className="flex gap-4">
-                  <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-full text-sm font-extrabold ${done ? "bg-brand text-cream" : "bg-surface text-muted"} ${i === idx ? "ring-4 ring-brand/20" : ""}`}>
+                  <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-full text-sm font-extrabold ${done ? "bg-brand text-white" : "bg-surface text-muted"} ${i === idx ? "ring-4 ring-brand/20" : ""}`}>
                     {done ? "✓" : i + 1}
                   </span>
                   <div>
